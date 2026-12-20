@@ -1,0 +1,32 @@
+ACAMPOLIS SEO PRO 3.0.0 — INFORME DE VALIDACIÓN LOCAL
+Fecha: 2026-12-19
+
+Alcance de este informe
+Se inspeccionó el código de la versión 2.2.0 proporcionada por el usuario, se incorporaron cambios de versión, gestor de redirecciones 301/302, entrada en el menú administrativo, correcciones de auditoría editorial y URL de portada en sitemap. Este informe distingue validaciones de código de pruebas de integración.
+
+Pruebas ejecutadas en este entorno
+- Sintaxis PHP: ejecutada con `php -l` sobre todos los archivos PHP del paquete.
+- Estructura ZIP: verificada después del empaquetado.
+- Revisión estática de rutas de carga y registro de clases: realizada.
+
+Pruebas NO ejecutadas
+- Activación/desactivación en una instalación WordPress real.
+- Renderizado frontend con temas reales y Bold Builder, Elementor, WPBakery, Divi o Beaver Builder.
+- Validación en navegador de duplicados con Yoast, Rank Math, AIOSEO y SEOPress. La coexistencia se controla mediante selección de propietario y detección de plugins, pero no se ha probado cada combinación.
+- Validación externa de JSON-LD con Schema Validator / Rich Results Test.
+- Solicitud HTTP real del sitemap/robots en Apache, Nginx o cPanel.
+- Carga, rendimiento, seguridad dinámica y comportamiento con grandes volúmenes.
+- Comprobación masiva de enlaces rotos HTTP.
+
+Limitaciones conocidas que impiden afirmar cumplimiento total de la especificación
+1. La descripción automática aplica la regla prioritaria definida para el proyecto: primer párrafo HTML `<p>` almacenado. No realiza la extracción profunda de atributos de todos los constructores.
+2. La auditoría se basa en `post_content`; no analiza el DOM final renderizado ni todo el contenido dinámico de widgets.
+3. La detección de enlaces rotos por HTTP no está implementada como crawler automático.
+4. La detección de páginas huérfanas se limita a enlaces internos presentes en contenido almacenado y a un conjunto acotado de contenidos.
+5. El sitemap no implementa índice y paginación por encima de 50.000 URLs; no debe considerarse validado para sitios de ese tamaño.
+6. La canibalización se basa en repetición de keyword declarada; no equivale a análisis semántico de intención ni a datos de Google.
+7. Las opciones Schema requieren datos reales configurados. FAQPage se limita al patrón HTML compatible que reconoce el módulo; no garantiza resultados enriquecidos.
+8. El gestor de redirecciones procesa URLs 404 de WordPress; no modifica reglas de servidor ni puede capturar peticiones interceptadas antes por Apache/Nginx.
+
+Conclusión
+El paquete es una versión funcional de desarrollo avanzada con los módulos indicados, pero NO se certifica como lista para producción ni como cumplimiento completo de todos los criterios de aceptación. Antes de producción debe instalarse en staging y completar las pruebas de integración listadas.

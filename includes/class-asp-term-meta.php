@@ -1,0 +1,13 @@
+<?php
+if (!defined('ABSPATH')) exit;
+class ASP_Term_Meta {
+ public static function init(){add_action('admin_init',array(__CLASS__,'hooks'));}
+ public static function hooks(){foreach((array)ASP_Settings::get('taxonomies') as $tax){add_action($tax.'_edit_form_fields',array(__CLASS__,'fields'),10,2);add_action('edited_'.$tax,array(__CLASS__,'save'),10,2);}}
+ public static function fields($term){if(!current_user_can('manage_categories'))return;$values=array('title'=>get_term_meta($term->term_id,'_asp_term_title',true),'description'=>get_term_meta($term->term_id,'_asp_term_description',true),'canonical'=>get_term_meta($term->term_id,'_asp_term_canonical',true),'robots'=>get_term_meta($term->term_id,'_asp_term_robots',true));wp_nonce_field('asp_term_seo','asp_term_nonce');?>
+ <tr class="form-field"><th><label for="asp_term_title">SEO Title</label></th><td><input class="regular-text" id="asp_term_title" name="asp_term[title]" value="<?php echo esc_attr($values['title']);?>"><p class="description">Vacío: nombre del término + marca.</p></td></tr>
+ <tr class="form-field"><th><label for="asp_term_description">Meta Description</label></th><td><textarea class="large-text" id="asp_term_description" name="asp_term[description]" rows="3"><?php echo esc_textarea($values['description']);?></textarea><p class="description">Vacío: descripción real del término.</p></td></tr>
+ <tr class="form-field"><th><label for="asp_term_canonical">Canonical</label></th><td><input class="regular-text" id="asp_term_canonical" name="asp_term[canonical]" value="<?php echo esc_attr($values['canonical']);?>"></td></tr>
+ <tr class="form-field"><th><label for="asp_term_robots">Robots</label></th><td><select id="asp_term_robots" name="asp_term[robots]"><?php foreach(array('index,follow','noindex,follow','index,nofollow','noindex,nofollow') as $v):?><option value="<?php echo esc_attr($v);?>" <?php selected($values['robots']?:'index,follow',$v);?>><?php echo esc_html($v);?></option><?php endforeach;?></select></td></tr>
+ <?php }
+ public static function save($term_id){if(!isset($_POST['asp_term_nonce'])||!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['asp_term_nonce'])),'asp_term_seo')||!current_user_can('manage_categories')||empty($_POST['asp_term'])||!is_array($_POST['asp_term']))return;$a=wp_unslash($_POST['asp_term']);$map=array('title'=>'sanitize_text_field','description'=>'sanitize_textarea_field','canonical'=>'esc_url_raw','robots'=>'sanitize_text_field');foreach($map as $k=>$fn){$v=isset($a[$k])?call_user_func($fn,$a[$k]):'';if($k==='robots'&&!in_array($v,array('index,follow','noindex,follow','index,nofollow','noindex,nofollow'),true))$v='index,follow';update_term_meta($term_id,'_asp_term_'.$k,$v);}}
+}
