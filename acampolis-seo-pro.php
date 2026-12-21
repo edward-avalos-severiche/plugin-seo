@@ -3,8 +3,8 @@
  * Plugin Name: ACAMPOLIS SEO PRO
  * Description: Suite SEO independiente: metadatos, auditoría, Schema, sitemap y gestión editorial.
  * Version: 3.0.0
- * Requires at least: 6.0
- * Requires PHP: 7.4
+ * Requires at least: 5.0
+ * Requires PHP: 7.2
  * Author: ACAMPOLIS
  * Text Domain: acampolis-seo-pro
  */

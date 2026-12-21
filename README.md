@@ -22,4 +22,4 @@ Sistema SEO propio para WordPress. No replica la interfaz ni el flujo de Yoast: 
 La auditoría analiza el contenido guardado en `post_content`; no ejecuta shortcodes ni inspecciona el DOM final de los constructores. La detección de enlaces entrantes/huérfanas es heurística sobre enlaces almacenados. Esta versión no realiza rastreo HTTP masivo de enlaces, no calcula PageRank ni datos de volumen/dificultad de keywords. El sitemap actual es un único XML y no implementa sitemap index paginado por encima de 50.000 URLs.
 
 ## Requisitos
-WordPress 6.x+, PHP 7.4+ (PHP 8.x recomendado), permisos de escritura normales para WordPress.
+WordPress 5.x+, PHP 7.2+ (PHP 8.x recomendado), permisos de escritura normales para WordPress.
