@@ -11,6 +11,8 @@ class ASP_Social {
   $attachment_meta=$image_id?wp_get_attachment_metadata($image_id):array();
   $width=is_array($attachment_meta)&&isset($attachment_meta['width'])?(int)$attachment_meta['width']:0;
   $height=is_array($attachment_meta)&&isset($attachment_meta['height'])?(int)$attachment_meta['height']:0;
+  if((!$width||!$height)&&$image_id){$file=get_attached_file($image_id);if($file&&file_exists($file)){$size=@getimagesize($file);if($size){$width=(int)$size[0];$height=(int)$size[1];}}}
+  if((!$width||!$height)&&$image){$upload=wp_upload_dir();if(!empty($upload['baseurl'])&&!empty($upload['basedir'])){$path=str_replace($upload['baseurl'],$upload['basedir'],$image);if($path&&file_exists($path)){$size=@getimagesize($path);if($size){$width=(int)$size[0];$height=(int)$size[1];}}}}
   $mime=$image_id?get_post_mime_type($image_id):'image/png';
   $type=is_singular('post')?'article':'website';
   $site=get_bloginfo('name');
@@ -24,6 +26,6 @@ class ASP_Social {
   echo '<meta name="twitter:card" content="summary_large_image">'."\n";
   echo '<meta name="twitter:title" content="'.esc_attr($r['title']).'">'."\n";
   if($r['description']!=='')echo '<meta name="twitter:description" content="'.esc_attr($r['description']).'">'."\n";
-  if($image){echo '<meta name="twitter:image" content="'.esc_url($image).'">'."\n";echo '<meta name="twitter:image:alt" content="'.esc_attr($alt).'">'."\n";}
+  if($image){echo '<meta name="twitter:image" content="'.esc_url($image).'">'."\n";echo '<meta name="twitter:image:alt" content="'.esc_attr($alt).'">'."\n";if($width&&$height){echo '<meta name="twitter:image:width" content="'.(int)$width.'">'."\n";echo '<meta name="twitter:image:height" content="'.(int)$height.'">'."\n";}}
  }
 }

@@ -1,7 +1,18 @@
 <?php
 if (!defined('ABSPATH')) exit;
 class ASP_Admin {
- private static $pages=array('asp-dashboard'=>'Dashboard','asp-pages'=>'Todas las páginas','asp-audit'=>'Auditoría SEO','asp-keywords'=>'Palabras clave','asp-schema'=>'Schema','asp-sitemap'=>'Sitemap','asp-settings'=>'Configuración','asp-tools'=>'Herramientas','asp-robots'=>'Robots.txt','asp-redirects'=>'Redirecciones');
+ private static $pages=array(
+    'asp-dashboard'=>'Dashboard',
+    'asp-pages'=>'Todas las páginas',
+    // 'asp-audit'=>'Auditoría SEO',
+    //'asp-keywords'=>'Palabras clave',
+    //'asp-schema'=>'Schema',
+    'asp-sitemap'=>'Sitemap',
+    'asp-settings'=>'Configuración',
+    'asp-tools'=>'Herramientas',
+    'asp-robots'=>'Robots.txt',
+   // 'asp-redirects'=>'Redirecciones'
+    );
  public static function init(){add_action('admin_menu',array(__CLASS__,'menu'));add_action('admin_enqueue_scripts',array(__CLASS__,'assets'));}
  public static function menu(){add_menu_page('ACAMPOLIS SEO PRO','ACAMPOLIS SEO','manage_options','asp-dashboard',array(__CLASS__,'dashboard'),'dashicons-search',58);foreach(self::$pages as $slug=>$label){$cb=array(__CLASS__,'page');add_submenu_page('asp-dashboard',$label,$label,'manage_options',$slug,$cb);}}
  public static function assets($hook){if(strpos($hook,'asp-')!==false)wp_enqueue_style('asp-admin',ASP_URL.'admin/css/admin.css',array(),ASP_VERSION);}

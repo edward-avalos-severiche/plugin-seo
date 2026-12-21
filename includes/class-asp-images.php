@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) exit;
 class ASP_Images {
- const DEFAULT_LOGO = 'https://acampolis.com/wp-content/uploads/2017/05/logo.png';
+ const DEFAULT_LOGO = 'https://acampolis.com/wp-content/uploads/2026/12/logo-redes.png';
  public static function url($id){
   $aid=(int)get_post_meta($id,'_asp_image_id',true);
   if($aid){$u=wp_get_attachment_image_url($aid,'full');if($u)return $u;}
